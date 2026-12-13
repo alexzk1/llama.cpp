@@ -74,7 +74,7 @@ void gemma4_value_rules(common_chat_peg_builder & p) {
         auto members = p.sequence({member, p.zero_or_more(p.sequence({p.literal(","), ws, member}))});
         return p.tag(gemma4::DICT, p.sequence({
             p.literal("{"), ws,
-            p.choice({p.literal("}"), p.sequence({members, ws, resync})})
+            p.choice({p.literal("}"), p.sequence({members, ws, p.choice({p.literal("}"), resync})})})
         }));
     });
 
@@ -84,7 +84,7 @@ void gemma4_value_rules(common_chat_peg_builder & p) {
         auto elements = p.sequence({value, p.zero_or_more(p.sequence({p.literal(","), ws, value}))});
         return p.tag(gemma4::ARRAY, p.sequence({
             p.literal("["), ws,
-            p.choice({p.literal("]"), p.sequence({elements, ws, resync})})
+            p.choice({p.literal("]"), p.sequence({elements, ws, p.choice({p.literal("]"), resync})})})
         }));
     });
 
